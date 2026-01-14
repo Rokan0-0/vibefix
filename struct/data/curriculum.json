@@ -1,0 +1,25 @@
+{
+  "modules": [
+    {
+      "id": "module_1",
+      "title": "Level 1: The Factory Floor",
+      "topics": [
+        {
+          "id": "topic_1_accounts",
+          "title": "The Account Model",
+          "director_content": {
+            "analogy": "Solana doesn't use a Database. It uses Files.",
+            "key_takeaway": "Programs are stateless. You must create separate files (Accounts) to store data.",
+            "vocabulary": ["Account", "Rent", "Lamports"],
+            "master_prompt": "Act as a Solana Architect. I need to store user profiles. Instruct me on how to initialize a 'Data Account' for this purpose."
+          },
+          "engineer_content": {
+            "technical_deep_dive": "Accounts are byte arrays stored on-chain. Max size is 10MB.",
+            "code_snippet": "pub struct UserProfile {\n    pub authority: Pubkey,\n    pub name: String\n}",
+            "security_note": "Always check the 'Owner' of the account to prevent data injection attacks."
+          }
+        }
+      ]
+    }
+  ]
+}
